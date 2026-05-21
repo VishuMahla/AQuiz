@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <title>Quiz App</title>
+ 
+  <style>
+    *{
+      padding: 0px;
+      margin: 0px;
+      font-family: Arial, Helvetica, sans-serif;
+      box-sizing: border-box;
+    }
+    #landingPage, #result{
+      border: 2px solid rgb(203, 200, 220);
+      background-color: rgba(129, 163, 215,0.2);
+      border-radius: 1rem;
+      padding: 1rem;
+      height: 50vh;
+      width: 40vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      align-items: center;
+      box-shadow: 3px 5px rgba(0, 0, 0, 0.47) ;
+    }
+ 
+    #start-quiz{
+      border-radius: 1rem;
+      padding: 0.2rem 0.5rem;
+      height: 2rem;
+      width: 6rem;
+      cursor: pointer;
+ 
+    }
+    .prev, #next, #submit, #viewans {
+      border-radius: 1rem;
+      padding: 0.2rem 0.5rem;
+      height: 2rem;
+      width: 6rem;
+      cursor: pointer;
+    }
+ 
+    .timer {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-weight: bold;
+    }
+ 
+    #qnline {
+      font-weight: bold;
+    }
+ 
+    #Qtable {
+      font-size: 1.3rem;
+      border-collapse: separate;
+      border-spacing: 0 15px;
+    }
+ 
+ 
+    #quizbody {
+     
+      border: 2px solid rgb(203, 200, 220);
+      background-color: rgba(129, 163, 215,0.2);
+      border-radius: 1rem;
+      padding: 1rem;
+      height: 50vh;
+      width: 40vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 3px 5px rgba(0, 0, 0, 0.47) ;
+ 
+    }
+ 
+   
+ 
+    #quiz-container {
+      display: flex;
+      height: 100vh;
+      align-items: center;
+      justify-content: space-around;
+    }
+ 
+    .optrow {
+          background-color: rgba(129, 163, 215,0.0);
+          color: black;
+          font-weight : 400;
+          border-radius: 1rem;
+    }
+ 
+    #qn-no {
+      vertical-align: top;
+    }
+ 
+    #btns {
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-evenly;
+    }
+ 
+    #QGrid {
+      width: 25vw;
+      border: 2px solid gray;
+      height: 55vh;
+      box-shadow: 3px 5px rgba(0, 0, 0, 0.47) ;
+      background-color: rgba(129, 163, 215, 0.2);
+      border-radius: 1rem;
+      padding: 0.8rem;
+    }
+ 
+    .qContainer{
+      padding: 0.6rem;
+      display: grid;
+      grid-template-rows: repeat(10, 1fr);
+      grid-template-columns: repeat(5, 1fr);      
+      grid-gap: 0.4rem;
+      place-items: center;
+      overflow: auto;    
+      height: 70%;
+    }
+ 
+    .optLabel:hover {
+            background-color: rgba(127, 162, 215, 0.4);
+      cursor: pointer;
+            border-radius: 1rem;
+    }
+ 
+    .optLabel {
+      padding: 4px 10px;  
+     
+    }
+ 
+    .qopts{
+      height: 2rem;
+      width: 2rem;
+      background-color: rgba(127, 162, 215, 0.4);
+      border: 1px solid black;
+      border-radius: 0.4rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+ 
+    }
+ 
+ 
+    .gridHeading {
+      font-size: 1.5rem;
+      text-align: center;
+      margin-bottom: 0.8rem;
+    }
+ 
+    .submit-Section{
+      height:10%;
+      text-align: center;
+      margin-top: 0.8rem;
+      vertical-align: bottom;
+    }
+
+   #showmarks {
+      font-size: 1.5rem;
+   }
+
+   #viewans {
+      border-radius: 1rem;
+      padding: 0.2rem 0.5rem;
+      height: 2rem;
+      width: 12rem;
+      cursor: pointer;
+   }
+    
+  #result{
+      text-align: center;
+      display: none;
+    }
+
+  #insideRes {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    height: 100%;
+
+  }
+ 
+ 
+  </style>
+</head>
+ 
+<body>
+ 
+  
+ 
+  <div id="quiz-container">
+    <div id="landingPage">
+      <h1 id="hS">
+      Start the assesment
+      </h1>
+    <button id="start-quiz">Start Quiz</button>
+    </div>
+    <div id="quizbody">
+      <div class="timer"></div>
+      <table id="Qtable">
+        <tr id="qnline">
+          <td id="qn-no"></td>
+          <td id="qn"></td>
+        </tr>
+        <tr>
+          <td><hr></td>
+          <td><hr></td>
+        </tr>
+        <tr id="opt1-row" class="optrow">
+          <td><input type="radio" name="opts" id="opt1" class="opts" value="opt1"></td>
+          <td><label for="opt1" id="lbl1" class="optLabel"></label></td>
+        </tr>
+        <tr id="opt2-row" class="optrow">
+          <td><input type="radio" name="opts" id="opt2" class="opts" value="opt2"></td>
+          <td><label for="opt2" id="lbl2" class="optLabel"></label></td>
+        </tr>
+        <tr id="opt3-row" class="optrow">
+          <td><input type="radio" name="opts" id="opt3" class="opts" value="opt3"></td>
+          <td><label for="opt3" id="lbl3" class="optLabel"></label></td>
+        </tr>
+        <tr id="opt4-row" class="optrow">
+          <td><input type="radio" name="opts" id="opt4" class="opts" value="opt4"></td>
+          <td><label for="opt4" id="lbl4" class="optLabel"></label></td>
+        </tr>
+        <tr>
+          <td><hr></td>
+          <td><hr></td>
+        </tr>
+      </table>
+      <div id="btns">
+         <button class="prev"> Prev</button>
+        <button id="next">Next</button>
+       
+      </div>
+     
+ 
+     
+    </div>
+    <div id="QGrid">
+      <div class="gridHeading">
+        Questions:
+      </div>
+      <div class="qContainer">
+       
+      </div>
+ 
+      <div class="submit-Section">
+        <button id="submit">Submit</button>
+      </div>
+    </div>
+     
+
+    <div id="result">
+      <div id="insideRes">
+        <div id="showmarks"></div>
+        <div> <button id="viewans">Review Quiz</button></div>
+      </div>
+    </div>
+    
+ 
+  </div>
+ 
+  <script src="app.js"></script>
+</body>
+</html>
+ 
